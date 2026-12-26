@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>方案 C · 微绘本故事剧场（2分钟体验）</title>
+<title>方案 C · RAZ-AA 微绘本《Hi, Little Cat!》</title>
 <style>
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  * {
+    box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
     background: #FAF6EE; color: #1E2228;
@@ -20,7 +23,7 @@
     display: -webkit-flex; display: flex;
     -webkit-flex-direction: column; flex-direction: column;
     -webkit-justify-content: space-between; justify-content: space-between;
-    background: #FAF6EE; overflow: hidden;
+    background: #FAF6EE;
   }
   .top-bar {
     height: 44px; -webkit-flex-shrink: 0; flex-shrink: 0;
@@ -66,7 +69,7 @@
     box-shadow: 0 5px 14px rgba(209, 67, 52, 0.28);
   }
   .controls {
-    position: fixed; left: 50%; bottom: 14px;
+    position: fixed; left: 50%; bottom: 106px;
     -webkit-transform: translateX(-50%); transform: translateX(-50%);
     background: rgba(30, 34, 40, 0.90); color: #FFF;
     padding: 7px 12px; border-radius: 26px;
@@ -87,28 +90,29 @@
     -webkit-justify-content: center; justify-content: center;
     padding: 4px 0; cursor: pointer;
   }
-  .book-stage img { max-width: 82%; max-height: 94%; }
+  .book-stage img { max-width: 84%; max-height: 94%; }
   .caption-card {
-    min-height: 112px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    min-height: 108px; -webkit-flex-shrink: 0; flex-shrink: 0;
     background: #FFFEFA; border: 2px solid #E6DCCB; border-radius: 20px;
     box-shadow: 0 4px 16px rgba(100, 82, 54, 0.05);
-    padding: 16px 28px;
+    padding: 14px 28px;
     display: -webkit-flex; display: flex;
     -webkit-align-items: center; align-items: center;
     -webkit-justify-content: center; justify-content: center;
     text-align: center;
   }
   .caption-txt {
-    font-size: 34px; font-weight: 700; line-height: 1.4; color: #242930;
+    font-size: 48px; font-weight: 800; line-height: 1.25; color: #242930;
+    letter-spacing: 0.5px;
   }
   .kw {
-    color: #D14334; border-bottom: 2.5px dashed #E8A699;
-    padding: 0 2px; cursor: pointer;
+    color: #D14334; border-bottom: 3px dashed #E8A699;
+    padding: 0 3px; cursor: pointer;
   }
-  .kw:active { background: #FFF0EC; border-radius: 6px; }
-  @media (max-height: 660px) {
-    .caption-card { min-height: 88px; padding: 10px 20px; }
-    .caption-txt { font-size: 26px; }
+  .kw:active { background: #FFF0EC; border-radius: 8px; }
+  @media (max-height: 620px) {
+    .caption-card { min-height: 82px; padding: 10px 20px; }
+    .caption-txt { font-size: 36px; }
   }
 </style>
 </head>
@@ -116,7 +120,7 @@
 <div class="frame" id="stage">
   <div class="top-bar">
     <a class="back-btn" href="index.html">← 返回选型</a>
-    <span class="plan-badge">方案 C · 微绘本《Little Cat's Sunny Walk》</span>
+    <span class="plan-badge">方案 C · 极简微绘本《Hi, Little Cat!》</span>
     <span class="prog-pill" id="prog">Page 1 / 8</span>
   </div>
   <div class="book-stage" id="book-stage" title="点击重听这一页">
@@ -134,23 +138,130 @@
 </div>
 <div class="overlay" id="overlay">
   <div class="start-box">
-    <div class="start-title">方案 C · 微绘本故事剧场</div>
-    <div class="start-sub">《Little Cat's Sunny Walk》8 页完整水彩绘本。<br>温暖女声旁白 + 可爱童声双人演绎，点红色核心词可随时单独点读！</div>
+    <div class="start-title">方案 C · 极简微绘本</div>
+    <div class="start-sub">《Hi, Little Cat!》对标《棕熊棕熊》RAZ-AA 级！<br>每页仅 3–5 个词 + 拟声词 + 慢速双人配音，点红字可单独点读。</div>
     <button class="start-btn" id="btn-start">翻开绘本（约 2 分钟）</button>
   </div>
 </div>
 <script>
-var DATA = [{"img": "sun", "text": "Good morning, golden sun! Let's go for a sunny walk!", "kw": ["morning", "sun", "walk"], "as": "audio/c1_s.mp3", "as_ms": 5424, "akw": ["audio/c1_k0.mp3", "audio/c1_k1.mp3", "audio/c1_k2.mp3"]}, {"img": "cat", "text": "Little cat walks out the door. Meow, meow! What do you see?", "kw": ["cat", "door", "see"], "as": "audio/c2_s.mp3", "as_ms": 7176, "akw": ["audio/c2_k0.mp3", "audio/c2_k1.mp3", "audio/c2_k2.mp3"]}, {"img": "flower", "text": "I see a pretty pink flower and a tiny golden bee!", "kw": ["pink", "flower", "bee"], "as": "audio/c3_s.mp3", "as_ms": 4008, "akw": ["audio/c3_k0.mp3", "audio/c3_k1.mp3", "audio/c3_k2.mp3"]}, {"img": "bird", "text": "Look up! What do you see? I see a happy blue bird singing!", "kw": ["Look", "bird", "singing"], "as": "audio/c4_s.mp3", "as_ms": 6912, "akw": ["audio/c4_k0.mp3", "audio/c4_k1.mp3", "audio/c4_k2.mp3"]}, {"img": "fish", "text": "Look down! I see a bright orange fish swimming in the river!", "kw": ["fish", "swimming", "river"], "as": "audio/c5_s.mp3", "as_ms": 5256, "akw": ["audio/c5_k0.mp3", "audio/c5_k1.mp3", "audio/c5_k2.mp3"]}, {"img": "rain", "text": "Oh no! Drip, drop! Here comes the rain! Open the umbrella!", "kw": ["rain", "Open", "umbrella"], "as": "audio/c6_s.mp3", "as_ms": 8448, "akw": ["audio/c6_k0.mp3", "audio/c6_k1.mp3", "audio/c6_k2.mp3"]}, {"img": "read", "text": "Back home! Time to sit on a cushion and read a cozy book.", "kw": ["home", "read", "book"], "as": "audio/c7_s.mp3", "as_ms": 5376, "akw": ["audio/c7_k0.mp3", "audio/c7_k1.mp3", "audio/c7_k2.mp3"]}, {"img": "sleepcat", "text": "Good night, moon and stars. Shhh... sleep tight, little cat!", "kw": ["night", "moon", "sleep"], "as": "audio/c8_s.mp3", "as_ms": 7248, "akw": ["audio/c8_k0.mp3", "audio/c8_k1.mp3", "audio/c8_k2.mp3"]}];
+var DATA = [{"img": "sun", "text": "Good morning, Sun!", "kw": ["morning", "Sun"], "as": "audio/c1_s.mp3?v=v2", "as_ms": 2568, "akw": ["audio/c1_k0.mp3?v=v2", "audio/c1_k1.mp3?v=v2"]}, {"img": "cat", "text": "Hi, Cat! Meow, meow!", "kw": ["Hi", "Cat"], "as": "audio/c2_s.mp3?v=v2", "as_ms": 4704, "akw": ["audio/c2_k0.mp3?v=v2", "audio/c2_k1.mp3?v=v2"]}, {"img": "flower", "text": "I see a pink flower.", "kw": ["pink", "flower"], "as": "audio/c3_s.mp3?v=v2", "as_ms": 2664, "akw": ["audio/c3_k0.mp3?v=v2", "audio/c3_k1.mp3?v=v2"]}, {"img": "bird", "text": "I see a blue bird. Tweet!", "kw": ["blue", "bird"], "as": "audio/c4_s.mp3?v=v2", "as_ms": 4296, "akw": ["audio/c4_k0.mp3?v=v2", "audio/c4_k1.mp3?v=v2"]}, {"img": "fish", "text": "I see a fish. Splash!", "kw": ["fish"], "as": "audio/c5_s.mp3?v=v2", "as_ms": 4104, "akw": ["audio/c5_k0.mp3?v=v2"]}, {"img": "rain", "text": "Drip, drop! Rain, rain!", "kw": ["Rain"], "as": "audio/c6_s.mp3?v=v2", "as_ms": 4752, "akw": ["audio/c6_k0.mp3?v=v2"]}, {"img": "umbrella", "text": "My red umbrella!", "kw": ["red", "umbrella"], "as": "audio/c7_s.mp3?v=v2", "as_ms": 2304, "akw": ["audio/c7_k0.mp3?v=v2", "audio/c7_k1.mp3?v=v2"]}, {"img": "sleepcat", "text": "Shhh... Good night, Cat!", "kw": ["night", "Cat"], "as": "audio/c8_s.mp3?v=v2", "as_ms": 3960, "akw": ["audio/c8_k0.mp3?v=v2", "audio/c8_k1.mp3?v=v2"]}];
 (function () {
   var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null;
-  var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
   var elImg = document.getElementById("book-img"), elCap = document.getElementById("caption-txt");
   var elProg = document.getElementById("prog"), ctrl = document.getElementById("controls");
 
+  var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  var aud = document.createElement("audio");
+  aud.setAttribute("playsinline", "true");
+  aud.setAttribute("webkit-playsinline", "true");
+  aud.preload = "auto";
+  var playSeq = 0;
+  var activeCleanup = null;
+
+  var AudioCache = (function () {
+    var map = {}, inflight = {};
+    var ok = (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function");
+    function prefetch(url) {
+      if (!ok || !url || map[url] || inflight[url]) return;
+      inflight[url] = true;
+      try {
+        var x = new XMLHttpRequest();
+        x.open("GET", url, true); x.responseType = "blob"; x.timeout = 12000;
+        x.onload = function () {
+          delete inflight[url];
+          if (x.status === 200 && x.response && x.response.size > 400) {
+            try { map[url] = URL.createObjectURL(new Blob([x.response], { type: "audio/mpeg" })); } catch (e) {}
+          }
+        };
+        x.onerror = x.ontimeout = function () { delete inflight[url]; };
+        x.send();
+      } catch (e) { delete inflight[url]; }
+    }
+    return { prefetch: prefetch, get: function (u) { return map[u] || null; } };
+  })();
+
+  function unlockAudio() {
+    try {
+      aud._logicalSrc = SILENT_WAV;
+      aud.src = SILENT_WAV;
+      var p = aud.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function stopAudio() {
+    playSeq++;
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    try { aud.pause(); } catch (e) {}
+  }
+
+  function playClip(url, estMs, token, onDone) {
+    stopAudio();
+    var seq = playSeq, finished = false, started = false, retried = false;
+    var loadWd = null, playWd = null;
+
+    function cleanup() {
+      if (loadWd) { clearTimeout(loadWd); loadWd = null; }
+      if (playWd) { clearTimeout(playWd); playWd = null; }
+      aud.removeEventListener("playing", onPlaying);
+      aud.removeEventListener("ended", onEnded);
+      aud.removeEventListener("error", onError);
+      aud.removeEventListener("timeupdate", onTU);
+      if (activeCleanup === cleanup) activeCleanup = null;
+    }
+    function finish(r) {
+      if (finished) return;
+      finished = true; cleanup();
+      if (seq !== playSeq || token !== tok) return;
+      if (onDone) onDone(r);
+    }
+    function onPlaying() {
+      if (seq !== playSeq || token !== tok) return;
+      started = true;
+      if (loadWd) { clearTimeout(loadWd); loadWd = null; }
+      var dm = (aud.duration && isFinite(aud.duration) && aud.duration > 0) ? Math.ceil(aud.duration * 1000) : (estMs || 3000);
+      playWd = setTimeout(function () { finish("wd"); }, Math.max(dm + 2600, 4000));
+    }
+    function onTU() {
+      if (started && aud.duration && isFinite(aud.duration) && aud.duration > 0.2) {
+        if (aud.currentTime >= aud.duration - 0.04 && aud.paused) finish("eof");
+      }
+    }
+    function onEnded() { finish("ended"); }
+    function onError() {
+      if (seq !== playSeq || token !== tok) return;
+      if (!retried && aud.src && aud.src.indexOf("blob:") === 0) { retried = true; startSrc(url); return; }
+      finish("err");
+    }
+    function startSrc(src) {
+      if (aud._logicalSrc === src && aud.readyState >= 1) {
+        try { aud.currentTime = 0; } catch (e) {}
+      } else {
+        aud._logicalSrc = src;
+        aud.src = src;
+        try { aud.load(); } catch (e) {}
+      }
+      var pr;
+      try { pr = aud.play(); } catch (e) { finish("throw"); return; }
+      if (pr && pr.catch) pr.catch(function () { finish("reject"); });
+    }
+    activeCleanup = cleanup;
+    aud.addEventListener("playing", onPlaying);
+    aud.addEventListener("ended", onEnded);
+    aud.addEventListener("error", onError);
+    aud.addEventListener("timeupdate", onTU);
+    loadWd = setTimeout(function () { if (!started) finish("load_to"); }, 8000);
+    startSrc(AudioCache.get(url) || url);
+  }
+
+
   function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function play(src) { try { aud.pause(); aud.src = src; aud.currentTime = 0; var p = aud.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
-
+  function prefetchItem(it) {
+    if (!it) return;
+    AudioCache.prefetch(it.as);
+    for (var i = 0; i < it.akw.length; i++) AudioCache.prefetch(it.akw[i]);
+  }
   function renderCaption(it) {
     var html = it.text;
     for (var i = 0; i < it.kw.length; i++) {
@@ -160,42 +271,53 @@ var DATA = [{"img": "sun", "text": "Good morning, golden sun! Let's go for a sun
     }
     elCap.innerHTML = html;
   }
-
   function show(i) {
-    clearT(); tok++; var t = tok;
+    stopAudio(); clearT(); tok++; var t = tok;
     idx = (i + DATA.length) % DATA.length;
     var it = DATA[idx];
     elProg.textContent = "Page " + (idx + 1) + " / " + DATA.length;
     elImg.src = "img/" + it.img + ".jpg";
     renderCaption(it);
+    prefetchItem(it); prefetchItem(DATA[(idx + 1) % DATA.length]);
+    if (!playing) return;
 
-    play(it.as);
-    // Pause gently, then replay once softly or advance (keeps 8 pages ~2 min total!)
-    later(function () {
+    // Read page slowly once -> gentle 1.6s pause -> read a 2nd time -> turn page!
+    playClip(it.as, it.as_ms, t, function () {
       if (t !== tok || !playing) return;
-      play(it.as);
       later(function () {
         if (t !== tok || !playing) return;
-        show(idx + 1);
-      }, Math.max(4800, it.as_ms + 2000));
-    }, Math.max(5500, it.as_ms + 2400));
+        playClip(it.as, it.as_ms, t, function () {
+          if (t !== tok || !playing) return;
+          later(function () { if (t === tok && playing) show(idx + 1); }, 1800);
+        });
+      }, 1500);
+    });
   }
-
+  function playTap(url, ms) {
+    stopAudio(); clearT(); tok++; var t = tok;
+    playClip(url, ms, t, function () {
+      if (t === tok && playing) later(function () { if (t === tok && playing) show(idx + 1); }, 3800);
+    });
+  }
   function showCtrl() { ctrl.className = "controls"; clearTimeout(ctrlT); ctrlT = setTimeout(function(){ ctrl.className = "controls hidden"; }, 4000); }
   document.getElementById("stage").addEventListener("click", showCtrl);
-  document.getElementById("book-stage").addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].as); showCtrl(); });
+  document.getElementById("book-stage").addEventListener("click", function(e){ e.stopPropagation(); playTap(DATA[idx].as, DATA[idx].as_ms); showCtrl(); });
   elCap.addEventListener("click", function(e){
     var k = e.target && e.target.getAttribute && e.target.getAttribute("data-kw");
     if (k !== null && k !== undefined) {
       e.stopPropagation();
-      play(DATA[idx].akw[parseInt(k, 10)]);
+      playTap(DATA[idx].akw[parseInt(k, 10)], 1200);
     }
   });
-  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); document.getElementById("overlay").style.display="none"; show(0); });
+  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); unlockAudio(); document.getElementById("overlay").style.display="none"; show(0); });
   document.getElementById("btn-prev").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx - 1); });
   document.getElementById("btn-next").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx + 1); });
-  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); play(DATA[idx].as); });
-  document.getElementById("btn-play").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续"; if(playing) show(idx); });
+  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playTap(DATA[idx].as, DATA[idx].as_ms); });
+  document.getElementById("btn-play").addEventListener("click", function(e){
+    e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续";
+    if (!playing) { stopAudio(); clearT(); tok++; } else show(idx);
+  });
+  prefetchItem(DATA[0]);
   if ((window.location.search || "").indexOf("autostart=1") !== -1) { document.getElementById("overlay").style.display="none"; show(0); }
 })();
 </script>

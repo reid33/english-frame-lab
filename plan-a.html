@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>方案 A · 词块滚雪球（2分钟体验）</title>
+<title>方案 A · 轻词块滚雪球（2分钟体验）</title>
 <style>
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  * {
+    box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
     background: #FAF6EE; color: #1E2228;
@@ -20,7 +23,7 @@
     display: -webkit-flex; display: flex;
     -webkit-flex-direction: column; flex-direction: column;
     -webkit-justify-content: space-between; justify-content: space-between;
-    background: #FAF6EE; overflow: hidden;
+    background: #FAF6EE;
   }
   .top-bar {
     height: 44px; -webkit-flex-shrink: 0; flex-shrink: 0;
@@ -66,7 +69,7 @@
     box-shadow: 0 5px 14px rgba(209, 67, 52, 0.28);
   }
   .controls {
-    position: fixed; left: 50%; bottom: 14px;
+    position: fixed; left: 50%; bottom: 106px;
     -webkit-transform: translateX(-50%); transform: translateX(-50%);
     background: rgba(30, 34, 40, 0.90); color: #FFF;
     padding: 7px 12px; border-radius: 26px;
@@ -88,7 +91,7 @@
     padding: 6px 0;
   }
   .art-col {
-    width: 44%; height: 100%;
+    width: 45%; height: 100%;
     display: -webkit-flex; display: flex;
     -webkit-align-items: center; align-items: center;
     -webkit-justify-content: center; justify-content: center;
@@ -96,28 +99,28 @@
   }
   .art-col img { max-width: 92%; max-height: 92%; }
   .text-col {
-    width: 56%; padding-left: 24px;
+    width: 55%; padding-left: 24px;
     display: -webkit-flex; display: flex;
     -webkit-flex-direction: column; flex-direction: column;
     -webkit-justify-content: center; justify-content: center;
   }
   .step-card {
     background: #FFFEFA; border: 2px solid #EAE0CF; border-radius: 18px;
-    padding: 14px 22px; margin-bottom: 14px; cursor: pointer;
-    opacity: 0.25; transition: opacity 0.35s ease, border-color 0.25s ease, background-color 0.25s ease;
+    padding: 16px 24px; margin-bottom: 14px; cursor: pointer;
+    opacity: 0.25; transition: opacity 0.3s ease, border-color 0.25s ease, background-color 0.25s ease;
   }
   .step-card:last-child { margin-bottom: 0; }
   .step-card.shown { opacity: 1; }
   .step-card.active { border-color: #D14334; background: #FFF8F4; }
-  .step-word { font-size: 62px; font-weight: 800; color: #D14334; line-height: 1.05; letter-spacing: 1px; }
-  .step-chunk { font-size: 38px; font-weight: 700; color: #2B6CB0; line-height: 1.2; }
-  .step-sent { font-size: 30px; font-weight: 600; color: #1E2228; line-height: 1.35; }
+  .step-word { font-size: 66px; font-weight: 800; color: #D14334; line-height: 1.05; }
+  .step-chunk { font-size: 44px; font-weight: 700; color: #2B6CB0; line-height: 1.2; }
+  .step-sent { font-size: 38px; font-weight: 700; color: #1E2228; line-height: 1.3; }
   .hl { color: #D14334; font-weight: 800; }
-  @media (max-height: 660px) {
+  @media (max-height: 620px) {
     .step-card { padding: 10px 18px; margin-bottom: 10px; }
-    .step-word { font-size: 48px; }
-    .step-chunk { font-size: 30px; }
-    .step-sent { font-size: 24px; }
+    .step-word { font-size: 52px; }
+    .step-chunk { font-size: 34px; }
+    .step-sent { font-size: 28px; }
   }
 </style>
 </head>
@@ -125,15 +128,15 @@
 <div class="frame" id="stage">
   <div class="top-bar">
     <a class="back-btn" href="index.html">← 返回选型</a>
-    <span class="plan-badge">方案 A · 词块滚雪球 (Yakka Dee 进阶)</span>
+    <span class="plan-badge">方案 A · 轻词块滚雪球 (Yakka Dee 进阶)</span>
     <span class="prog-pill" id="prog">1 / 8</span>
   </div>
   <div class="stage-body">
     <div class="art-col" id="art-col"><img class="wc-img" id="art-img" alt=""></div>
     <div class="text-col">
       <div class="step-card" id="card-1"><div class="step-word" id="txt-word">cat</div></div>
-      <div class="step-card" id="card-2"><div class="step-chunk" id="txt-chunk">a cute orange cat</div></div>
-      <div class="step-card" id="card-3"><div class="step-sent" id="txt-sent">The cute orange cat is smiling!</div></div>
+      <div class="step-card" id="card-2"><div class="step-chunk" id="txt-chunk">a little cat</div></div>
+      <div class="step-card" id="card-3"><div class="step-sent" id="txt-sent">I see a cat.</div></div>
     </div>
   </div>
 </div>
@@ -145,30 +148,138 @@
 </div>
 <div class="overlay" id="overlay">
   <div class="start-box">
-    <div class="start-title">方案 A · 词块滚雪球</div>
-    <div class="start-sub">核心词 → 短语词块 → 简单生活句，3 步自然滚雪球。<br>轻点任意卡片随时重听标准美音朗读。</div>
+    <div class="start-title">方案 A · 轻词块滚雪球</div>
+    <div class="start-sub">核心词 → 2词短语 → 3–4词超短生活句，柔和慢速朗读。<br>轻点任意卡片随时单独重听！</div>
     <button class="start-btn" id="btn-start">开始 2 分钟体验</button>
   </div>
 </div>
 <script>
-var DATA = [{"img": "cat", "word": "cat", "chunk": "a cute orange cat", "sent": "The cute orange cat is smiling at you!", "aw": "audio/a1_w.mp3", "aw_ms": 1680, "ac": "audio/a1_c.mp3", "ac_ms": 2352, "as": "audio/a1_s.mp3", "as_ms": 3072, "aw2": "audio/a1_w2.mp3"}, {"img": "dog", "word": "dog", "chunk": "a happy little dog", "sent": "The happy little dog wags its tail!", "aw": "audio/a2_w.mp3", "aw_ms": 1656, "ac": "audio/a2_c.mp3", "ac_ms": 2352, "as": "audio/a2_s.mp3", "as_ms": 3120, "aw2": "audio/a2_w2.mp3"}, {"img": "bird", "word": "bird", "chunk": "a tiny blue bird", "sent": "The tiny blue bird sings a sweet song!", "aw": "audio/a3_w.mp3", "aw_ms": 1584, "ac": "audio/a3_c.mp3", "ac_ms": 2328, "as": "audio/a3_s.mp3", "as_ms": 3360, "aw2": "audio/a3_w2.mp3"}, {"img": "fish", "word": "fish", "chunk": "a bright orange fish", "sent": "The bright orange fish swims in the water!", "aw": "audio/a4_w.mp3", "aw_ms": 1704, "ac": "audio/a4_c.mp3", "ac_ms": 2448, "as": "audio/a4_s.mp3", "as_ms": 3144, "aw2": "audio/a4_w2.mp3"}, {"img": "sun", "word": "sun", "chunk": "a warm golden sun", "sent": "The warm golden sun shines in the sky!", "aw": "audio/a5_w.mp3", "aw_ms": 1704, "ac": "audio/a5_c.mp3", "ac_ms": 2472, "as": "audio/a5_s.mp3", "as_ms": 3360, "aw2": "audio/a5_w2.mp3"}, {"img": "rain", "word": "rain", "chunk": "gentle falling rain", "sent": "Open your umbrella in the gentle rain!", "aw": "audio/a6_w.mp3", "aw_ms": 1632, "ac": "audio/a6_c.mp3", "ac_ms": 2328, "as": "audio/a6_s.mp3", "as_ms": 3024, "aw2": "audio/a6_w2.mp3"}, {"img": "flower", "word": "flower", "chunk": "a pretty pink flower", "sent": "Smell the pretty pink flower in spring!", "aw": "audio/a7_w.mp3", "aw_ms": 1824, "ac": "audio/a7_c.mp3", "ac_ms": 2448, "as": "audio/a7_s.mp3", "as_ms": 3192, "aw2": "audio/a7_w2.mp3"}, {"img": "snow", "word": "snow", "chunk": "soft white snow", "sent": "Let's build a snowman in the soft white snow!", "aw": "audio/a8_w.mp3", "aw_ms": 1776, "ac": "audio/a8_c.mp3", "ac_ms": 2280, "as": "audio/a8_s.mp3", "as_ms": 3456, "aw2": "audio/a8_w2.mp3"}];
+var DATA = [{"img": "cat", "word": "cat", "chunk": "a little cat", "sent": "I see a cat.", "aw": "audio/a1_w.mp3?v=v2", "aw_ms": 1728, "ac": "audio/a1_c.mp3?v=v2", "ac_ms": 2160, "as": "audio/a1_s.mp3?v=v2", "as_ms": 2256, "aw2": "audio/a1_w2.mp3?v=v2"}, {"img": "dog", "word": "dog", "chunk": "a happy dog", "sent": "I like my dog.", "aw": "audio/a2_w.mp3?v=v2", "aw_ms": 1680, "ac": "audio/a2_c.mp3?v=v2", "ac_ms": 2160, "as": "audio/a2_s.mp3?v=v2", "as_ms": 2304, "aw2": "audio/a2_w2.mp3?v=v2"}, {"img": "bird", "word": "bird", "chunk": "a blue bird", "sent": "Look! A blue bird!", "aw": "audio/a3_w.mp3?v=v2", "aw_ms": 1608, "ac": "audio/a3_c.mp3?v=v2", "ac_ms": 2040, "as": "audio/a3_s.mp3?v=v2", "as_ms": 3552, "aw2": "audio/a3_w2.mp3?v=v2"}, {"img": "fish", "word": "fish", "chunk": "a red fish", "sent": "Swim, little fish!", "aw": "audio/a4_w.mp3?v=v2", "aw_ms": 1752, "ac": "audio/a4_c.mp3?v=v2", "ac_ms": 2184, "as": "audio/a4_s.mp3?v=v2", "as_ms": 2712, "aw2": "audio/a4_w2.mp3?v=v2"}, {"img": "sun", "word": "sun", "chunk": "a big sun", "sent": "Hi, big sun!", "aw": "audio/a5_w.mp3?v=v2", "aw_ms": 1752, "ac": "audio/a5_c.mp3?v=v2", "ac_ms": 2064, "as": "audio/a5_s.mp3?v=v2", "as_ms": 2472, "aw2": "audio/a5_w2.mp3?v=v2"}, {"img": "rain", "word": "rain", "chunk": "rain, rain", "sent": "It is raining!", "aw": "audio/a6_w.mp3?v=v2", "aw_ms": 1680, "ac": "audio/a6_c.mp3?v=v2", "ac_ms": 2160, "as": "audio/a6_s.mp3?v=v2", "as_ms": 1992, "aw2": "audio/a6_w2.mp3?v=v2"}, {"img": "flower", "word": "flower", "chunk": "a pink flower", "sent": "Smell the flower!", "aw": "audio/a7_w.mp3?v=v2", "aw_ms": 1872, "ac": "audio/a7_c.mp3?v=v2", "ac_ms": 2232, "as": "audio/a7_s.mp3?v=v2", "as_ms": 2256, "aw2": "audio/a7_w2.mp3?v=v2"}, {"img": "snow", "word": "snow", "chunk": "white snow", "sent": "Look! White snow!", "aw": "audio/a8_w.mp3?v=v2", "aw_ms": 1800, "ac": "audio/a8_c.mp3?v=v2", "ac_ms": 2040, "as": "audio/a8_s.mp3?v=v2", "as_ms": 3576, "aw2": "audio/a8_w2.mp3?v=v2"}];
 (function () {
   var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null;
-  var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
   var elImg = document.getElementById("art-img"), elProg = document.getElementById("prog");
   var c1 = document.getElementById("card-1"), c2 = document.getElementById("card-2"), c3 = document.getElementById("card-3");
   var tw = document.getElementById("txt-word"), tc = document.getElementById("txt-chunk"), ts = document.getElementById("txt-sent");
   var ctrl = document.getElementById("controls");
 
+  var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  var aud = document.createElement("audio");
+  aud.setAttribute("playsinline", "true");
+  aud.setAttribute("webkit-playsinline", "true");
+  aud.preload = "auto";
+  var playSeq = 0;
+  var activeCleanup = null;
+
+  var AudioCache = (function () {
+    var map = {}, inflight = {};
+    var ok = (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function");
+    function prefetch(url) {
+      if (!ok || !url || map[url] || inflight[url]) return;
+      inflight[url] = true;
+      try {
+        var x = new XMLHttpRequest();
+        x.open("GET", url, true); x.responseType = "blob"; x.timeout = 12000;
+        x.onload = function () {
+          delete inflight[url];
+          if (x.status === 200 && x.response && x.response.size > 400) {
+            try { map[url] = URL.createObjectURL(new Blob([x.response], { type: "audio/mpeg" })); } catch (e) {}
+          }
+        };
+        x.onerror = x.ontimeout = function () { delete inflight[url]; };
+        x.send();
+      } catch (e) { delete inflight[url]; }
+    }
+    return { prefetch: prefetch, get: function (u) { return map[u] || null; } };
+  })();
+
+  function unlockAudio() {
+    try {
+      aud._logicalSrc = SILENT_WAV;
+      aud.src = SILENT_WAV;
+      var p = aud.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function stopAudio() {
+    playSeq++;
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    try { aud.pause(); } catch (e) {}
+  }
+
+  function playClip(url, estMs, token, onDone) {
+    stopAudio();
+    var seq = playSeq, finished = false, started = false, retried = false;
+    var loadWd = null, playWd = null;
+
+    function cleanup() {
+      if (loadWd) { clearTimeout(loadWd); loadWd = null; }
+      if (playWd) { clearTimeout(playWd); playWd = null; }
+      aud.removeEventListener("playing", onPlaying);
+      aud.removeEventListener("ended", onEnded);
+      aud.removeEventListener("error", onError);
+      aud.removeEventListener("timeupdate", onTU);
+      if (activeCleanup === cleanup) activeCleanup = null;
+    }
+    function finish(r) {
+      if (finished) return;
+      finished = true; cleanup();
+      if (seq !== playSeq || token !== tok) return;
+      if (onDone) onDone(r);
+    }
+    function onPlaying() {
+      if (seq !== playSeq || token !== tok) return;
+      started = true;
+      if (loadWd) { clearTimeout(loadWd); loadWd = null; }
+      var dm = (aud.duration && isFinite(aud.duration) && aud.duration > 0) ? Math.ceil(aud.duration * 1000) : (estMs || 3000);
+      playWd = setTimeout(function () { finish("wd"); }, Math.max(dm + 2600, 4000));
+    }
+    function onTU() {
+      if (started && aud.duration && isFinite(aud.duration) && aud.duration > 0.2) {
+        if (aud.currentTime >= aud.duration - 0.04 && aud.paused) finish("eof");
+      }
+    }
+    function onEnded() { finish("ended"); }
+    function onError() {
+      if (seq !== playSeq || token !== tok) return;
+      if (!retried && aud.src && aud.src.indexOf("blob:") === 0) { retried = true; startSrc(url); return; }
+      finish("err");
+    }
+    function startSrc(src) {
+      if (aud._logicalSrc === src && aud.readyState >= 1) {
+        try { aud.currentTime = 0; } catch (e) {}
+      } else {
+        aud._logicalSrc = src;
+        aud.src = src;
+        try { aud.load(); } catch (e) {}
+      }
+      var pr;
+      try { pr = aud.play(); } catch (e) { finish("throw"); return; }
+      if (pr && pr.catch) pr.catch(function () { finish("reject"); });
+    }
+    activeCleanup = cleanup;
+    aud.addEventListener("playing", onPlaying);
+    aud.addEventListener("ended", onEnded);
+    aud.addEventListener("error", onError);
+    aud.addEventListener("timeupdate", onTU);
+    loadWd = setTimeout(function () { if (!started) finish("load_to"); }, 8000);
+    startSrc(AudioCache.get(url) || url);
+  }
+
+
   function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function play(src) { try { aud.pause(); aud.src = src; aud.currentTime = 0; var p = aud.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
   function hlWord(str, w) {
     var re = new RegExp("(" + w + ")", "ig");
     return str.replace(re, '<span class="hl">$1</span>');
   }
+  function prefetchItem(it) {
+    if (!it) return;
+    AudioCache.prefetch(it.aw); AudioCache.prefetch(it.ac);
+    AudioCache.prefetch(it.as); AudioCache.prefetch(it.aw2);
+  }
   function show(i) {
-    clearT(); tok++; var t = tok;
+    stopAudio(); clearT(); tok++; var t = tok;
     idx = (i + DATA.length) % DATA.length;
     var it = DATA[idx];
     elProg.textContent = (idx + 1) + " / " + DATA.length;
@@ -176,53 +287,62 @@ var DATA = [{"img": "cat", "word": "cat", "chunk": "a cute orange cat", "sent": 
     tw.textContent = it.word;
     tc.innerHTML = hlWord(it.chunk, it.word);
     ts.innerHTML = hlWord(it.sent, it.word);
+    prefetchItem(it); prefetchItem(DATA[(idx + 1) % DATA.length]);
 
-    // Step 1: Word
-    c1.className = "step-card shown active";
-    c2.className = "step-card";
-    c3.className = "step-card";
-    play(it.aw);
+    c1.className = "step-card shown active"; c2.className = "step-card"; c3.className = "step-card";
+    if (!playing) { c2.className = "step-card shown"; c3.className = "step-card shown"; return; }
 
-    // Step 2: Chunk
-    later(function () {
-      if (t !== tok) return;
-      c1.className = "step-card shown";
-      c2.className = "step-card shown active";
-      play(it.ac);
-
-      // Step 3: Sentence
+    playClip(it.aw, it.aw_ms, t, function () {
+      if (t !== tok || !playing) return;
       later(function () {
-        if (t !== tok) return;
-        c2.className = "step-card shown";
-        c3.className = "step-card shown active";
-        play(it.as);
-
-        // Repeat word gently then advance
-        later(function () {
-          if (t !== tok) return;
-          c3.className = "step-card shown";
-          c1.className = "step-card shown active";
-          play(it.aw2);
+        if (t !== tok || !playing) return;
+        c1.className = "step-card shown"; c2.className = "step-card shown active";
+        playClip(it.ac, it.ac_ms, t, function () {
+          if (t !== tok || !playing) return;
           later(function () {
             if (t !== tok || !playing) return;
-            show(idx + 1);
-          }, 2600);
-        }, Math.max(4200, it.as_ms + 900));
-      }, Math.max(3000, it.ac_ms + 800));
-    }, Math.max(2200, it.aw_ms + 800));
+            c2.className = "step-card shown"; c3.className = "step-card shown active";
+            playClip(it.as, it.as_ms, t, function () {
+              if (t !== tok || !playing) return;
+              later(function () {
+                if (t !== tok || !playing) return;
+                c3.className = "step-card shown"; c1.className = "step-card shown active";
+                playClip(it.aw2, 1200, t, function () {
+                  if (t !== tok || !playing) return;
+                  later(function () { if (t === tok && playing) show(idx + 1); }, 1500);
+                });
+              }, 700);
+            });
+          }, 600);
+        });
+      }, 600);
+    });
   }
-
+  function playTap(url, ms, card) {
+    stopAudio(); clearT(); tok++; var t = tok;
+    c1.className = "step-card shown"; c2.className = "step-card shown"; c3.className = "step-card shown";
+    if (card) card.className = "step-card shown active";
+    playClip(url, ms, t, function () {
+      if (t !== tok) return;
+      if (card) card.className = "step-card shown";
+      if (playing) later(function () { if (t === tok && playing) show(idx + 1); }, 3800);
+    });
+  }
   function showCtrl() { ctrl.className = "controls"; clearTimeout(ctrlT); ctrlT = setTimeout(function(){ ctrl.className = "controls hidden"; }, 4000); }
   document.getElementById("stage").addEventListener("click", showCtrl);
-  c1.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw); });
-  c2.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].ac); });
-  c3.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].as); });
-  document.getElementById("art-col").addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw2); showCtrl(); });
-  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); document.getElementById("overlay").style.display="none"; show(0); });
+  c1.addEventListener("click", function(e){ e.stopPropagation(); playTap(DATA[idx].aw, DATA[idx].aw_ms, c1); });
+  c2.addEventListener("click", function(e){ e.stopPropagation(); playTap(DATA[idx].ac, DATA[idx].ac_ms, c2); });
+  c3.addEventListener("click", function(e){ e.stopPropagation(); playTap(DATA[idx].as, DATA[idx].as_ms, c3); });
+  document.getElementById("art-col").addEventListener("click", function(e){ e.stopPropagation(); playTap(DATA[idx].aw2, 1200, c1); showCtrl(); });
+  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); unlockAudio(); document.getElementById("overlay").style.display="none"; show(0); });
   document.getElementById("btn-prev").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx - 1); });
   document.getElementById("btn-next").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx + 1); });
-  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx); });
-  document.getElementById("btn-play").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续"; if(playing) show(idx); });
+  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=true; document.getElementById("btn-play").textContent="暂停"; show(idx); });
+  document.getElementById("btn-play").addEventListener("click", function(e){
+    e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续";
+    if (!playing) { stopAudio(); clearT(); tok++; } else show(idx);
+  });
+  prefetchItem(DATA[0]);
   if ((window.location.search || "").indexOf("autostart=1") !== -1) { document.getElementById("overlay").style.display="none"; show(0); }
 })();
 </script>
