@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>方案 B · 自然拼读 Phonics（2分钟体验）</title>
+<style>
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #FAF6EE; color: #1E2228;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  .frame {
+    position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1.5px solid #E5DBC9; border-radius: 20px;
+    padding: 14px 26px 14px 26px;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    background: #FAF6EE; overflow: hidden;
+  }
+  .top-bar {
+    height: 44px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: space-between; justify-content: space-between;
+  }
+  .back-btn {
+    text-decoration: none; color: #7A7164; background: #FFFEFA;
+    border: 1px solid #E4DACA; border-radius: 14px; padding: 5px 14px;
+    font-size: 14px; font-weight: 600;
+  }
+  .plan-badge {
+    font-size: 14px; font-weight: 700; padding: 5px 14px; border-radius: 14px;
+    color: #2E6B5E; background: #E9F5F1; border: 1px solid #C6E4DA;
+  }
+  .prog-pill {
+    font-size: 14px; font-weight: 700; color: #8C8375;
+    background: #FFFEFA; border: 1px solid #E4DACA; border-radius: 14px;
+    padding: 5px 13px;
+  }
+  .wc-img {
+    display: block; object-fit: contain;
+    mix-blend-mode: multiply; -webkit-mix-blend-mode: multiply;
+  }
+  .overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(250, 246, 238, 0.96); z-index: 100;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center; padding: 20px;
+  }
+  .start-box {
+    background: #FFFEFA; border: 2px solid #E8DECE; border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(90, 72, 42, 0.09);
+    padding: 30px 40px; text-align: center; max-width: 520px;
+  }
+  .start-title { font-size: 26px; font-weight: 700; margin: 0 0 10px 0; }
+  .start-sub { font-size: 15px; color: #7A7164; line-height: 1.7; margin: 0 0 22px 0; }
+  .start-btn {
+    background: #D14334; color: #FFF; border: 0; border-radius: 24px;
+    padding: 13px 42px; font-size: 19px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(209, 67, 52, 0.28);
+  }
+  .controls {
+    position: fixed; left: 50%; bottom: 14px;
+    -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: rgba(30, 34, 40, 0.90); color: #FFF;
+    padding: 7px 12px; border-radius: 26px;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    z-index: 50; transition: opacity 0.3s ease; white-space: nowrap;
+  }
+  .controls.hidden { opacity: 0; pointer-events: none; }
+  .cbtn {
+    background: rgba(255, 255, 255, 0.15); color: #FFF; border: 0;
+    border-radius: 15px; padding: 6px 13px; font-size: 14px; font-weight: 600;
+    margin: 0 4px; cursor: pointer;
+  }
+
+  .main-stage {
+    -webkit-flex: 1; flex: 1; min-height: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .left-ph {
+    width: 55%;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .tiles {
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    margin-bottom: 24px; cursor: pointer;
+  }
+  .tile {
+    min-width: 112px; height: 126px; padding: 0 22px; margin: 0 8px;
+    border-radius: 22px; background: #FFFEFA; border: 3px solid #E2D8C8;
+    box-shadow: 0 6px 16px rgba(90, 72, 42, 0.08);
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    font-size: 74px; font-weight: 800; line-height: 1;
+    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  }
+  .tile.t-c { color: #2B6CB0; }
+  .tile.t-v { color: #D14334; }
+  .tile.t-d { color: #2A8565; }
+  .tile.pop {
+    -webkit-transform: scale(1.14) translateY(-8px); transform: scale(1.14) translateY(-8px);
+    background: #FFF4EC; border-color: #D14334;
+  }
+  .full-word {
+    font-size: 66px; font-weight: 800; color: #1E2228;
+    letter-spacing: 3px; cursor: pointer; padding: 6px 26px; border-radius: 18px;
+    background: rgba(255, 254, 250, 0.9); border: 1.5px solid #EAE0CF;
+  }
+  .right-art {
+    width: 45%; height: 100%;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    cursor: pointer;
+  }
+  .right-art img { max-width: 88%; max-height: 88%; }
+  .rhyme-bar {
+    height: 82px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    background: #FFFEFA; border: 1.5px solid #E5DAC8; border-radius: 18px;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    font-size: 32px; font-weight: 700; color: #2D333B;
+    padding: 0 20px; text-align: center; cursor: pointer;
+  }
+  .hl { color: #D14334; }
+  @media (max-height: 660px) {
+    .tile { min-width: 90px; height: 102px; font-size: 58px; }
+    .full-word { font-size: 52px; }
+    .rhyme-bar { height: 68px; font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="stage">
+  <div class="top-bar">
+    <a class="back-btn" href="index.html">← 返回选型</a>
+    <span class="plan-badge">方案 B · 自然拼读 Phonics (标准44音素)</span>
+    <span class="prog-pill" id="prog">1 / 8</span>
+  </div>
+  <div class="main-stage">
+    <div class="left-ph">
+      <div class="tiles" id="tiles" title="点击听自然拼读"></div>
+      <div class="full-word" id="full-word" title="点击听整词">cat</div>
+    </div>
+    <div class="right-art" id="art-col"><img class="wc-img" id="art-img" alt=""></div>
+  </div>
+  <div class="rhyme-bar" id="rhyme-bar" title="点击听押韵童谣"></div>
+</div>
+<div class="controls hidden" id="controls">
+  <button class="cbtn" id="btn-prev">上一个</button>
+  <button class="cbtn" id="btn-play">暂停</button>
+  <button class="cbtn" id="btn-next">下一个</button>
+  <button class="cbtn" id="btn-blend">重听拼读</button>
+</div>
+<div class="overlay" id="overlay">
+  <div class="start-box">
+    <div class="start-title">方案 B · 自然拼读 Phonics</div>
+    <div class="start-sub">先听整词看图 → 分色音素块跳动标准拼读（如 f · i · sh → fish）→ 押韵小童谣巩固。<br>辅音蓝色、短元音红色、字母组合绿色。</div>
+    <button class="start-btn" id="btn-start">开始 2 分钟体验</button>
+  </div>
+</div>
+<script>
+var DATA = [{"img": "cat", "word": "cat", "tiles": [["c", "c"], ["a", "v"], ["t", "c"]], "rhyme": "A cute cat sat on a cozy mat!", "aw": "audio/b1_w.mp3", "aw_ms": 1680, "ab": "audio/b1_b.mp3", "ab_ms": 1574, "ar": "audio/b1_r.mp3", "ar_ms": 3552}, {"img": "dog", "word": "dog", "tiles": [["d", "c"], ["o", "v"], ["g", "c"]], "rhyme": "A little dog jumped over a log!", "aw": "audio/b2_w.mp3", "aw_ms": 1656, "ab": "audio/b2_b.mp3", "ab_ms": 1668, "ar": "audio/b2_r.mp3", "ar_ms": 3312}, {"img": "sun", "word": "sun", "tiles": [["s", "c"], ["u", "v"], ["n", "c"]], "rhyme": "Play and have fun in the warm sun!", "aw": "audio/b3_w.mp3", "aw_ms": 1704, "ab": "audio/b3_b.mp3", "ab_ms": 2196, "ar": "audio/b3_r.mp3", "ar_ms": 3432}, {"img": "run", "word": "run", "tiles": [["r", "c"], ["u", "v"], ["n", "c"]], "rhyme": "Run, run, run under the bright sun!", "aw": "audio/b4_w.mp3", "aw_ms": 1632, "ab": "audio/b4_b.mp3", "ab_ms": 2036, "ar": "audio/b4_r.mp3", "ar_ms": 3984}, {"img": "red", "word": "red", "tiles": [["r", "c"], ["e", "v"], ["d", "c"]], "rhyme": "A big red apple by my little bed!", "aw": "audio/b5_w.mp3", "aw_ms": 1632, "ab": "audio/b5_b.mp3", "ab_ms": 1790, "ar": "audio/b5_r.mp3", "ar_ms": 3576}, {"img": "fish", "word": "fish", "tiles": [["f", "c"], ["i", "v"], ["sh", "d"]], "rhyme": "Swish, swish, swish! Look at the orange fish!", "aw": "audio/b6_w.mp3", "aw_ms": 1704, "ab": "audio/b6_b.mp3", "ab_ms": 1931, "ar": "audio/b6_r.mp3", "ar_ms": 5832}, {"img": "sheep", "word": "sheep", "tiles": [["sh", "d"], ["ee", "d"], ["p", "c"]], "rhyme": "Fluffy white sheep, time to go to sleep!", "aw": "audio/b7_w.mp3", "aw_ms": 1608, "ab": "audio/b7_b.mp3", "ab_ms": 1853, "ar": "audio/b7_r.mp3", "ar_ms": 4032}, {"img": "rain", "word": "rain", "tiles": [["r", "c"], ["ai", "d"], ["n", "c"]], "rhyme": "Drip, drop, rain on the window pane!", "aw": "audio/b8_w.mp3", "aw_ms": 1632, "ab": "audio/b8_b.mp3", "ab_ms": 2135, "ar": "audio/b8_r.mp3", "ar_ms": 4080}];
+(function () {
+  var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null;
+  var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
+  var elTiles = document.getElementById("tiles"), elWord = document.getElementById("full-word");
+  var elImg = document.getElementById("art-img"), elRhyme = document.getElementById("rhyme-bar");
+  var elProg = document.getElementById("prog"), ctrl = document.getElementById("controls");
+
+  function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function play(src) { try { aud.pause(); aud.src = src; aud.currentTime = 0; var p = aud.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+
+  function bounceTiles(n, token) {
+    var nodes = elTiles.querySelectorAll(".tile");
+    for (var k = 0; k < n; k++) {
+      (function (kk) {
+        later(function () {
+          if (token !== tok) return;
+          for (var j = 0; j < nodes.length; j++) {
+            nodes[j].className = nodes[j].className.replace(" pop", "") + (j === kk ? " pop" : "");
+          }
+        }, kk * 540);
+      })(k);
+    }
+    later(function () {
+      if (token !== tok) return;
+      for (var j = 0; j < nodes.length; j++) nodes[j].className = nodes[j].className.replace(" pop", "");
+    }, n * 540 + 200);
+  }
+
+  function show(i) {
+    clearT(); tok++; var t = tok;
+    idx = (i + DATA.length) % DATA.length;
+    var it = DATA[idx];
+    elProg.textContent = (idx + 1) + " / " + DATA.length;
+    elImg.src = "img/" + it.img + ".jpg";
+    elWord.textContent = it.word;
+    var re = new RegExp("(" + it.word + ")", "ig");
+    elRhyme.innerHTML = it.rhyme.replace(re, '<span class="hl">$1</span>');
+
+    var th = "";
+    for (var k = 0; k < it.tiles.length; k++) {
+      th += '<div class="tile t-' + it.tiles[k][1] + '">' + it.tiles[k][0] + '</div>';
+    }
+    elTiles.innerHTML = th;
+
+    // 1. Hear whole word first naturally
+    play(it.aw);
+
+    // 2. Play authentic synthetic phonics blending + bouncing tiles
+    later(function () {
+      if (t !== tok) return;
+      play(it.ab);
+      bounceTiles(it.tiles.length, t);
+
+      // 3. Play rhyming chant
+      later(function () {
+        if (t !== tok) return;
+        play(it.ar);
+        later(function () {
+          if (t !== tok || !playing) return;
+          show(idx + 1);
+        }, Math.max(4200, it.ar_ms + 1200));
+      }, Math.max(2800, it.ab_ms + 650));
+    }, Math.max(1900, it.aw_ms + 700));
+  }
+
+  function showCtrl() { ctrl.className = "controls"; clearTimeout(ctrlT); ctrlT = setTimeout(function(){ ctrl.className = "controls hidden"; }, 4000); }
+  document.getElementById("stage").addEventListener("click", showCtrl);
+  elTiles.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].ab); bounceTiles(DATA[idx].tiles.length, tok); });
+  elWord.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw); });
+  elRhyme.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].ar); });
+  document.getElementById("art-col").addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw); showCtrl(); });
+  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); document.getElementById("overlay").style.display="none"; show(0); });
+  document.getElementById("btn-prev").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx - 1); });
+  document.getElementById("btn-next").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx + 1); });
+  document.getElementById("btn-blend").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); play(DATA[idx].ab); bounceTiles(DATA[idx].tiles.length, tok); });
+  document.getElementById("btn-play").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续"; if(playing) show(idx); });
+  if ((window.location.search || "").indexOf("autostart=1") !== -1) { document.getElementById("overlay").style.display="none"; show(0); }
+})();
+</script>
+</body>
+</html>

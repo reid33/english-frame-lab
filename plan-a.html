@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>方案 A · 词块滚雪球（2分钟体验）</title>
+<style>
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #FAF6EE; color: #1E2228;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  .frame {
+    position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1.5px solid #E5DBC9; border-radius: 20px;
+    padding: 14px 26px 14px 26px;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    background: #FAF6EE; overflow: hidden;
+  }
+  .top-bar {
+    height: 44px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: space-between; justify-content: space-between;
+  }
+  .back-btn {
+    text-decoration: none; color: #7A7164; background: #FFFEFA;
+    border: 1px solid #E4DACA; border-radius: 14px; padding: 5px 14px;
+    font-size: 14px; font-weight: 600;
+  }
+  .plan-badge {
+    font-size: 14px; font-weight: 700; padding: 5px 14px; border-radius: 14px;
+    color: #2E6B5E; background: #E9F5F1; border: 1px solid #C6E4DA;
+  }
+  .prog-pill {
+    font-size: 14px; font-weight: 700; color: #8C8375;
+    background: #FFFEFA; border: 1px solid #E4DACA; border-radius: 14px;
+    padding: 5px 13px;
+  }
+  .wc-img {
+    display: block; object-fit: contain;
+    mix-blend-mode: multiply; -webkit-mix-blend-mode: multiply;
+  }
+  .overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(250, 246, 238, 0.96); z-index: 100;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center; padding: 20px;
+  }
+  .start-box {
+    background: #FFFEFA; border: 2px solid #E8DECE; border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(90, 72, 42, 0.09);
+    padding: 30px 40px; text-align: center; max-width: 520px;
+  }
+  .start-title { font-size: 26px; font-weight: 700; margin: 0 0 10px 0; }
+  .start-sub { font-size: 15px; color: #7A7164; line-height: 1.7; margin: 0 0 22px 0; }
+  .start-btn {
+    background: #D14334; color: #FFF; border: 0; border-radius: 24px;
+    padding: 13px 42px; font-size: 19px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(209, 67, 52, 0.28);
+  }
+  .controls {
+    position: fixed; left: 50%; bottom: 14px;
+    -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: rgba(30, 34, 40, 0.90); color: #FFF;
+    padding: 7px 12px; border-radius: 26px;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    z-index: 50; transition: opacity 0.3s ease; white-space: nowrap;
+  }
+  .controls.hidden { opacity: 0; pointer-events: none; }
+  .cbtn {
+    background: rgba(255, 255, 255, 0.15); color: #FFF; border: 0;
+    border-radius: 15px; padding: 6px 13px; font-size: 14px; font-weight: 600;
+    margin: 0 4px; cursor: pointer;
+  }
+
+  .stage-body {
+    -webkit-flex: 1; flex: 1; min-height: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    padding: 6px 0;
+  }
+  .art-col {
+    width: 44%; height: 100%;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    cursor: pointer;
+  }
+  .art-col img { max-width: 92%; max-height: 92%; }
+  .text-col {
+    width: 56%; padding-left: 24px;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .step-card {
+    background: #FFFEFA; border: 2px solid #EAE0CF; border-radius: 18px;
+    padding: 14px 22px; margin-bottom: 14px; cursor: pointer;
+    opacity: 0.25; transition: opacity 0.35s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .step-card:last-child { margin-bottom: 0; }
+  .step-card.shown { opacity: 1; }
+  .step-card.active { border-color: #D14334; background: #FFF8F4; }
+  .step-word { font-size: 62px; font-weight: 800; color: #D14334; line-height: 1.05; letter-spacing: 1px; }
+  .step-chunk { font-size: 38px; font-weight: 700; color: #2B6CB0; line-height: 1.2; }
+  .step-sent { font-size: 30px; font-weight: 600; color: #1E2228; line-height: 1.35; }
+  .hl { color: #D14334; font-weight: 800; }
+  @media (max-height: 660px) {
+    .step-card { padding: 10px 18px; margin-bottom: 10px; }
+    .step-word { font-size: 48px; }
+    .step-chunk { font-size: 30px; }
+    .step-sent { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="stage">
+  <div class="top-bar">
+    <a class="back-btn" href="index.html">← 返回选型</a>
+    <span class="plan-badge">方案 A · 词块滚雪球 (Yakka Dee 进阶)</span>
+    <span class="prog-pill" id="prog">1 / 8</span>
+  </div>
+  <div class="stage-body">
+    <div class="art-col" id="art-col"><img class="wc-img" id="art-img" alt=""></div>
+    <div class="text-col">
+      <div class="step-card" id="card-1"><div class="step-word" id="txt-word">cat</div></div>
+      <div class="step-card" id="card-2"><div class="step-chunk" id="txt-chunk">a cute orange cat</div></div>
+      <div class="step-card" id="card-3"><div class="step-sent" id="txt-sent">The cute orange cat is smiling!</div></div>
+    </div>
+  </div>
+</div>
+<div class="controls hidden" id="controls">
+  <button class="cbtn" id="btn-prev">上一个</button>
+  <button class="cbtn" id="btn-play">暂停</button>
+  <button class="cbtn" id="btn-next">下一个</button>
+  <button class="cbtn" id="btn-replay">重听</button>
+</div>
+<div class="overlay" id="overlay">
+  <div class="start-box">
+    <div class="start-title">方案 A · 词块滚雪球</div>
+    <div class="start-sub">核心词 → 短语词块 → 简单生活句，3 步自然滚雪球。<br>轻点任意卡片随时重听标准美音朗读。</div>
+    <button class="start-btn" id="btn-start">开始 2 分钟体验</button>
+  </div>
+</div>
+<script>
+var DATA = [{"img": "cat", "word": "cat", "chunk": "a cute orange cat", "sent": "The cute orange cat is smiling at you!", "aw": "audio/a1_w.mp3", "aw_ms": 1680, "ac": "audio/a1_c.mp3", "ac_ms": 2352, "as": "audio/a1_s.mp3", "as_ms": 3072, "aw2": "audio/a1_w2.mp3"}, {"img": "dog", "word": "dog", "chunk": "a happy little dog", "sent": "The happy little dog wags its tail!", "aw": "audio/a2_w.mp3", "aw_ms": 1656, "ac": "audio/a2_c.mp3", "ac_ms": 2352, "as": "audio/a2_s.mp3", "as_ms": 3120, "aw2": "audio/a2_w2.mp3"}, {"img": "bird", "word": "bird", "chunk": "a tiny blue bird", "sent": "The tiny blue bird sings a sweet song!", "aw": "audio/a3_w.mp3", "aw_ms": 1584, "ac": "audio/a3_c.mp3", "ac_ms": 2328, "as": "audio/a3_s.mp3", "as_ms": 3360, "aw2": "audio/a3_w2.mp3"}, {"img": "fish", "word": "fish", "chunk": "a bright orange fish", "sent": "The bright orange fish swims in the water!", "aw": "audio/a4_w.mp3", "aw_ms": 1704, "ac": "audio/a4_c.mp3", "ac_ms": 2448, "as": "audio/a4_s.mp3", "as_ms": 3144, "aw2": "audio/a4_w2.mp3"}, {"img": "sun", "word": "sun", "chunk": "a warm golden sun", "sent": "The warm golden sun shines in the sky!", "aw": "audio/a5_w.mp3", "aw_ms": 1704, "ac": "audio/a5_c.mp3", "ac_ms": 2472, "as": "audio/a5_s.mp3", "as_ms": 3360, "aw2": "audio/a5_w2.mp3"}, {"img": "rain", "word": "rain", "chunk": "gentle falling rain", "sent": "Open your umbrella in the gentle rain!", "aw": "audio/a6_w.mp3", "aw_ms": 1632, "ac": "audio/a6_c.mp3", "ac_ms": 2328, "as": "audio/a6_s.mp3", "as_ms": 3024, "aw2": "audio/a6_w2.mp3"}, {"img": "flower", "word": "flower", "chunk": "a pretty pink flower", "sent": "Smell the pretty pink flower in spring!", "aw": "audio/a7_w.mp3", "aw_ms": 1824, "ac": "audio/a7_c.mp3", "ac_ms": 2448, "as": "audio/a7_s.mp3", "as_ms": 3192, "aw2": "audio/a7_w2.mp3"}, {"img": "snow", "word": "snow", "chunk": "soft white snow", "sent": "Let's build a snowman in the soft white snow!", "aw": "audio/a8_w.mp3", "aw_ms": 1776, "ac": "audio/a8_c.mp3", "ac_ms": 2280, "as": "audio/a8_s.mp3", "as_ms": 3456, "aw2": "audio/a8_w2.mp3"}];
+(function () {
+  var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null;
+  var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
+  var elImg = document.getElementById("art-img"), elProg = document.getElementById("prog");
+  var c1 = document.getElementById("card-1"), c2 = document.getElementById("card-2"), c3 = document.getElementById("card-3");
+  var tw = document.getElementById("txt-word"), tc = document.getElementById("txt-chunk"), ts = document.getElementById("txt-sent");
+  var ctrl = document.getElementById("controls");
+
+  function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function play(src) { try { aud.pause(); aud.src = src; aud.currentTime = 0; var p = aud.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+  function hlWord(str, w) {
+    var re = new RegExp("(" + w + ")", "ig");
+    return str.replace(re, '<span class="hl">$1</span>');
+  }
+  function show(i) {
+    clearT(); tok++; var t = tok;
+    idx = (i + DATA.length) % DATA.length;
+    var it = DATA[idx];
+    elProg.textContent = (idx + 1) + " / " + DATA.length;
+    elImg.src = "img/" + it.img + ".jpg";
+    tw.textContent = it.word;
+    tc.innerHTML = hlWord(it.chunk, it.word);
+    ts.innerHTML = hlWord(it.sent, it.word);
+
+    // Step 1: Word
+    c1.className = "step-card shown active";
+    c2.className = "step-card";
+    c3.className = "step-card";
+    play(it.aw);
+
+    // Step 2: Chunk
+    later(function () {
+      if (t !== tok) return;
+      c1.className = "step-card shown";
+      c2.className = "step-card shown active";
+      play(it.ac);
+
+      // Step 3: Sentence
+      later(function () {
+        if (t !== tok) return;
+        c2.className = "step-card shown";
+        c3.className = "step-card shown active";
+        play(it.as);
+
+        // Repeat word gently then advance
+        later(function () {
+          if (t !== tok) return;
+          c3.className = "step-card shown";
+          c1.className = "step-card shown active";
+          play(it.aw2);
+          later(function () {
+            if (t !== tok || !playing) return;
+            show(idx + 1);
+          }, 2600);
+        }, Math.max(4200, it.as_ms + 900));
+      }, Math.max(3000, it.ac_ms + 800));
+    }, Math.max(2200, it.aw_ms + 800));
+  }
+
+  function showCtrl() { ctrl.className = "controls"; clearTimeout(ctrlT); ctrlT = setTimeout(function(){ ctrl.className = "controls hidden"; }, 4000); }
+  document.getElementById("stage").addEventListener("click", showCtrl);
+  c1.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw); });
+  c2.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].ac); });
+  c3.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].as); });
+  document.getElementById("art-col").addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aw2); showCtrl(); });
+  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); document.getElementById("overlay").style.display="none"; show(0); });
+  document.getElementById("btn-prev").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx - 1); });
+  document.getElementById("btn-next").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx + 1); });
+  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx); });
+  document.getElementById("btn-play").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续"; if(playing) show(idx); });
+  if ((window.location.search || "").indexOf("autostart=1") !== -1) { document.getElementById("overlay").style.display="none"; show(0); }
+})();
+</script>
+</body>
+</html>

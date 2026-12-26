@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>方案 D · TPR 动作 + 听音寻宝（2分钟体验）</title>
+<style>
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #FAF6EE; color: #1E2228;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  .frame {
+    position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1.5px solid #E5DBC9; border-radius: 20px;
+    padding: 14px 26px 14px 26px;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    background: #FAF6EE; overflow: hidden;
+  }
+  .top-bar {
+    height: 44px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: space-between; justify-content: space-between;
+  }
+  .back-btn {
+    text-decoration: none; color: #7A7164; background: #FFFEFA;
+    border: 1px solid #E4DACA; border-radius: 14px; padding: 5px 14px;
+    font-size: 14px; font-weight: 600;
+  }
+  .plan-badge {
+    font-size: 14px; font-weight: 700; padding: 5px 14px; border-radius: 14px;
+    color: #2E6B5E; background: #E9F5F1; border: 1px solid #C6E4DA;
+  }
+  .prog-pill {
+    font-size: 14px; font-weight: 700; color: #8C8375;
+    background: #FFFEFA; border: 1px solid #E4DACA; border-radius: 14px;
+    padding: 5px 13px;
+  }
+  .wc-img {
+    display: block; object-fit: contain;
+    mix-blend-mode: multiply; -webkit-mix-blend-mode: multiply;
+  }
+  .overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(250, 246, 238, 0.96); z-index: 100;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center; padding: 20px;
+  }
+  .start-box {
+    background: #FFFEFA; border: 2px solid #E8DECE; border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(90, 72, 42, 0.09);
+    padding: 30px 40px; text-align: center; max-width: 520px;
+  }
+  .start-title { font-size: 26px; font-weight: 700; margin: 0 0 10px 0; }
+  .start-sub { font-size: 15px; color: #7A7164; line-height: 1.7; margin: 0 0 22px 0; }
+  .start-btn {
+    background: #D14334; color: #FFF; border: 0; border-radius: 24px;
+    padding: 13px 42px; font-size: 19px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(209, 67, 52, 0.28);
+  }
+  .controls {
+    position: fixed; left: 50%; bottom: 14px;
+    -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: rgba(30, 34, 40, 0.90); color: #FFF;
+    padding: 7px 12px; border-radius: 26px;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    z-index: 50; transition: opacity 0.3s ease; white-space: nowrap;
+  }
+  .controls.hidden { opacity: 0; pointer-events: none; }
+  .cbtn {
+    background: rgba(255, 255, 255, 0.15); color: #FFF; border: 0;
+    border-radius: 15px; padding: 6px 13px; font-size: 14px; font-weight: 600;
+    margin: 0 4px; cursor: pointer;
+  }
+
+  .prompt-bar {
+    min-height: 70px; -webkit-flex-shrink: 0; flex-shrink: 0;
+    background: #FFFEFA; border: 2px solid #E6DCCB; border-radius: 18px;
+    padding: 10px 22px; margin-top: 8px;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    font-size: 30px; font-weight: 700; color: #1E2228; text-align: center;
+    cursor: pointer;
+  }
+  .play-zone {
+    -webkit-flex: 1; flex: 1; min-height: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    padding: 10px 0;
+  }
+  /* Quiz 3-choice cards */
+  .choice-card {
+    width: 30%; height: 84%; max-height: 360px; margin: 0 12px;
+    background: #FFFEFA; border: 3px solid #E5DAC8; border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(100, 82, 54, 0.06);
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
+    padding: 14px; cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+  }
+  .choice-card img { max-width: 88%; max-height: 80%; }
+  .choice-card .c-lbl { font-size: 24px; font-weight: 700; color: #7C7366; margin-top: 8px; opacity: 0; transition: opacity 0.25s; }
+  .choice-card.correct {
+    border-color: #2E9B63; background: #EDF9F2;
+    -webkit-transform: scale(1.06); transform: scale(1.06);
+  }
+  .choice-card.correct .c-lbl { opacity: 1; color: #247B4E; }
+  .choice-card.dim { opacity: 0.35; }
+  .choice-card.wrong { border-color: #D9822B; background: #FFF7EE; }
+
+  /* TPR Action card */
+  .tpr-wrap {
+    width: 100%; height: 100%;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .tpr-art {
+    width: 48%; height: 92%;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .tpr-art img { max-width: 92%; max-height: 94%; }
+  .tpr-side {
+    width: 46%; padding-left: 20px; text-align: left;
+  }
+  .tpr-pill {
+    display: inline-block; font-size: 16px; font-weight: 700;
+    color: #7A4B94; background: #F4ECF9; border: 1px solid #DFC9EB;
+    padding: 5px 14px; border-radius: 14px; margin-bottom: 14px;
+  }
+  .tpr-title { font-size: 50px; font-weight: 800; color: #D14334; line-height: 1.15; margin-bottom: 12px; }
+  .tpr-sub { font-size: 24px; color: #5C554B; line-height: 1.45; }
+  @media (max-height: 660px) {
+    .prompt-bar { min-height: 56px; font-size: 24px; }
+    .tpr-title { font-size: 38px; }
+    .tpr-sub { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="stage">
+  <div class="top-bar">
+    <a class="back-btn" href="index.html">← 返回选型</a>
+    <span class="plan-badge">方案 D · TPR 动起来 + 听音寻宝</span>
+    <span class="prog-pill" id="prog">Round 1 / 8</span>
+  </div>
+  <div class="prompt-bar" id="prompt-bar" title="点击重听指令"></div>
+  <div class="play-zone" id="play-zone"></div>
+</div>
+<div class="controls hidden" id="controls">
+  <button class="cbtn" id="btn-prev">上一关</button>
+  <button class="cbtn" id="btn-play">暂停</button>
+  <button class="cbtn" id="btn-next">下一关</button>
+  <button class="cbtn" id="btn-replay">重听</button>
+</div>
+<div class="overlay" id="overlay">
+  <div class="start-box">
+    <div class="start-title">方案 D · TPR 动作 + 听音寻宝</div>
+    <div class="start-sub">3 选 1 听音点图寻宝 + 全身动起来动作指令交替进行！<br>孩子走近可以直接伸手点图；没人点时 6 秒自动揭晓继续轮播。</div>
+    <button class="start-btn" id="btn-start">开始 2 分钟互动</button>
+  </div>
+</div>
+<script>
+var DATA = [{"mode": "quiz", "prompt": "Where is the happy dog? Can you tap the dog?", "aprompt": "audio/d1_p.mp3", "aprompt_ms": 4728, "target": "dog", "choices": ["cat", "dog", "duck"], "praise": "Yay! That is the happy dog! Good job!", "reveal": "Here is the happy dog!", "apraise": "audio/d1_ok.mp3", "areveal": "audio/d1_rev.mp3"}, {"mode": "tpr", "prompt": "Stand up! Jump, jump, jump like a happy little frog! One, two, three, jump!", "aprompt": "audio/d2_p.mp3", "aprompt_ms": 9600, "img": "jump", "title": "Jump like a frog!"}, {"mode": "quiz", "prompt": "It is raining! Can you find the red umbrella?", "aprompt": "audio/d3_p.mp3", "aprompt_ms": 4848, "target": "umbrella", "choices": ["car", "boat", "umbrella"], "praise": "Awesome! You found the red umbrella!", "reveal": "Look! Here is the red umbrella!", "apraise": "audio/d3_ok.mp3", "areveal": "audio/d3_rev.mp3"}, {"mode": "tpr", "prompt": "Ready, set, go! Run, run, run in place! Fast, fast, fast... and stop!", "aprompt": "audio/d4_p.mp3", "aprompt_ms": 10296, "img": "run", "title": "Run in place!"}, {"mode": "quiz", "prompt": "Yummy! Which one is the sweet red watermelon?", "aprompt": "audio/d5_p.mp3", "aprompt_ms": 5016, "target": "watermelon", "choices": ["milk", "watermelon", "fruit"], "praise": "Woohoo! That is the sweet red watermelon!", "reveal": "Here is the sweet red watermelon!", "apraise": "audio/d5_ok.mp3", "areveal": "audio/d5_rev.mp3"}, {"mode": "tpr", "prompt": "Show me your biggest, happiest smile! Ha ha ha! You look wonderful!", "aprompt": "audio/d6_p.mp3", "aprompt_ms": 8232, "img": "laugh", "title": "Big happy smile!"}, {"mode": "quiz", "prompt": "Look at the sky! Can you tap the warm golden sun?", "aprompt": "audio/d7_p.mp3", "aprompt_ms": 5208, "target": "sun", "choices": ["rain", "snow", "sun"], "praise": "Superstar! That is the warm golden sun!", "reveal": "Here is the warm golden sun!", "apraise": "audio/d7_ok.mp3", "areveal": "audio/d7_rev.mp3"}, {"mode": "tpr", "prompt": "Hold your cup with both hands! Take a big sip of yummy warm milk! Ahhh!", "aprompt": "audio/d8_p.mp3", "aprompt_ms": 7896, "img": "drink", "title": "Drink yummy milk!"}];
+var TRY_AGAIN_AUDIO = "audio/d_tryagain.mp3";
+(function () {
+  var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null, answered = false;
+  var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
+  var elPrompt = document.getElementById("prompt-bar"), elZone = document.getElementById("play-zone");
+  var elProg = document.getElementById("prog"), ctrl = document.getElementById("controls");
+
+  function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function play(src) { try { aud.pause(); aud.src = src; aud.currentTime = 0; var p = aud.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+
+  function revealAnswer(it, wasTapped, token) {
+    if (answered) return;
+    answered = true;
+    var cards = elZone.querySelectorAll(".choice-card");
+    for (var i = 0; i < cards.length; i++) {
+      var nm = cards[i].getAttribute("data-ch");
+      cards[i].className = (nm === it.target) ? "choice-card correct" : "choice-card dim";
+    }
+    elPrompt.textContent = wasTapped ? ("⭐ " + it.praise) : it.reveal;
+    play(wasTapped ? it.apraise : it.areveal);
+    later(function () {
+      if (token !== tok || !playing) return;
+      show(idx + 1);
+    }, 3400);
+  }
+
+  function show(i) {
+    clearT(); tok++; var t = tok; answered = false;
+    idx = (i + DATA.length) % DATA.length;
+    var it = DATA[idx];
+    elProg.textContent = "Round " + (idx + 1) + " / " + DATA.length;
+    elPrompt.textContent = it.prompt;
+
+    if (it.mode === "quiz") {
+      var h = "";
+      for (var k = 0; k < it.choices.length; k++) {
+        var ch = it.choices[k];
+        h += '<div class="choice-card" data-ch="' + ch + '">'
+          + '<img class="wc-img" src="img/' + ch + '.jpg" alt="">'
+          + '<div class="c-lbl">' + ch + '</div></div>';
+      }
+      elZone.innerHTML = h;
+      play(it.aprompt);
+
+      // Auto-reveal after prompt + 5.5s wait so it works seamlessly as a hands-free wall frame too!
+      later(function () {
+        if (t !== tok || answered) return;
+        revealAnswer(it, false, t);
+      }, Math.max(6500, it.aprompt_ms + 5000));
+    } else {
+      elZone.innerHTML = '<div class="tpr-wrap">'
+        + '<div class="tpr-art"><img class="wc-img" src="img/' + it.img + '.jpg" alt=""></div>'
+        + '<div class="tpr-side">'
+        + '<div class="tpr-pill">TPR 动起来！Move & Act</div>'
+        + '<div class="tpr-title">' + it.title + '</div>'
+        + '<div class="tpr-sub">听着英文一起做动作吧！</div>'
+        + '</div></div>';
+      play(it.aprompt);
+      later(function () {
+        if (t !== tok || !playing) return;
+        // Repeat action prompt once cheerfully so child can act along
+        play(it.aprompt);
+        later(function () {
+          if (t !== tok || !playing) return;
+          show(idx + 1);
+        }, Math.max(5500, it.aprompt_ms + 2500));
+      }, Math.max(6000, it.aprompt_ms + 2200));
+    }
+  }
+
+  elZone.addEventListener("click", function (e) {
+    var node = e.target;
+    while (node && node !== elZone) {
+      if (node.getAttribute && node.getAttribute("data-ch")) {
+        e.stopPropagation();
+        var it = DATA[idx];
+        if (it.mode !== "quiz" || answered) return;
+        var pick = node.getAttribute("data-ch");
+        if (pick === it.target) {
+          clearT();
+          revealAnswer(it, true, tok);
+        } else {
+          node.className = "choice-card wrong";
+          play(TRY_AGAIN_AUDIO);
+          later(function () { if (!answered) node.className = "choice-card"; }, 900);
+        }
+        return;
+      }
+      node = node.parentNode;
+    }
+  });
+
+  function showCtrl() { ctrl.className = "controls"; clearTimeout(ctrlT); ctrlT = setTimeout(function(){ ctrl.className = "controls hidden"; }, 4000); }
+  document.getElementById("stage").addEventListener("click", showCtrl);
+  elPrompt.addEventListener("click", function(e){ e.stopPropagation(); play(DATA[idx].aprompt); });
+  document.getElementById("btn-start").addEventListener("click", function(e){ e.stopPropagation(); document.getElementById("overlay").style.display="none"; show(0); });
+  document.getElementById("btn-prev").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx - 1); });
+  document.getElementById("btn-next").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx + 1); });
+  document.getElementById("btn-replay").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); show(idx); });
+  document.getElementById("btn-play").addEventListener("click", function(e){ e.stopPropagation(); showCtrl(); playing=!playing; this.textContent=playing?"暂停":"继续"; if(playing) show(idx); });
+  if ((window.location.search || "").indexOf("autostart=1") !== -1) { document.getElementById("overlay").style.display="none"; show(0); }
+})();
+</script>
+</body>
+</html>
