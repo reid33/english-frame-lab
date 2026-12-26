@@ -160,7 +160,7 @@
     </div>
     <div class="right-art" id="art-col"><img class="wc-img" id="art-img" alt=""></div>
   </div>
-  <div class="rhyme-bar" id="rhyme-bar" title="点击听押韵童谣"></div>
+  <div class="rhyme-bar" id="rhyme-bar" title="点击听押韵童谣"><div id="rhyme-txt"></div></div>
 </div>
 <div class="controls hidden" id="controls">
   <button class="cbtn" id="btn-prev">上一个</button>
@@ -181,7 +181,7 @@ var DATA = [{"img": "cat", "word": "cat", "tiles": [["c", "c"], ["a", "v"], ["t"
   var idx = 0, playing = true, timers = [], tok = 0, ctrlT = null;
   var aud = document.createElement("audio"); aud.setAttribute("playsinline", "true");
   var elTiles = document.getElementById("tiles"), elWord = document.getElementById("full-word");
-  var elImg = document.getElementById("art-img"), elRhyme = document.getElementById("rhyme-bar");
+  var elImg = document.getElementById("art-img"), elRhyme = document.getElementById("rhyme-bar"), elRhymeTxt = document.getElementById("rhyme-txt");
   var elProg = document.getElementById("prog"), ctrl = document.getElementById("controls");
 
   function clearT() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
@@ -213,8 +213,8 @@ var DATA = [{"img": "cat", "word": "cat", "tiles": [["c", "c"], ["a", "v"], ["t"
     elProg.textContent = (idx + 1) + " / " + DATA.length;
     elImg.src = "img/" + it.img + ".jpg";
     elWord.textContent = it.word;
-    var re = new RegExp("(" + it.word + ")", "ig");
-    elRhyme.innerHTML = it.rhyme.replace(re, '<span class="hl">$1</span>');
+    var re = new RegExp("\\b(" + it.word + ")\\b", "ig");
+    elRhymeTxt.innerHTML = it.rhyme.replace(re, '<span class="hl">$1</span>');
 
     var th = "";
     for (var k = 0; k < it.tiles.length; k++) {
